@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Dinesh Electricals</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <meta name="theme-color" content="#ed7609">
+    <style>
+        .products-section { padding: 80px 0; }
+        .products-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+        .product-card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-image { height: 200px; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; font-size: 60px; }
+        .product-info { padding: 20px; }
+        .product-name { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .product-category { font-size: 14px; color: var(--text-secondary); margin-bottom: 10px; }
+        .product-price { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .product-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-add { flex: 1; padding: 10px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; }
+        .btn-wishlist { padding: 10px; background: none; border: 2px solid var(--border-color); border-radius: 8px; cursor: pointer; font-size: 18px; }
+    </style>
+</head>
+<body data-theme="dark">
+    <a href="admin.html" class="admin-quick-link" title="Admin Panel">⚙</a>
+    
+    <header style="background: var(--card-bg); padding: 20px 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-color);">
+                    <img src="shop-logo.png" alt="Logo" style="width:50px;height:50px;object-fit:contain;">
+                    <div><h1 style="font-size: 20px;">Dinesh Electricals</h1><p style="font-size: 12px; color: var(--text-secondary);">Baliapur, Dhanbad</p></div>
+                </a>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <a href="wishlist.html" style="font-size: 24px;">❤️</a>
+                    <a href="cart.html" style="font-size: 24px;">🛒</a>
+                    <button onclick="toggleTheme()" style="font-size: 24px; background: none; border: none; cursor: pointer;">🌙</button>
+                    <a href="login.html" style="font-size: 24px;">👤</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-header">
+                <h1 class="page-title">All Products</h1>
+                <select id="categoryFilter" onchange="filterProducts()" style="max-width: 200px;">
+                    <option value="">All Categories</option>
+                    <option value="wires">Wires & Cables</option>
+                    <option value="switches">Switches & Sockets</option>
+                    <option value="led">LED Lights</option>
+                    <option value="fans">Ceiling Fans</option>
+                    <option value="inverters">Inverters</option>
+                </select>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Sample products data
+        const products = [
+            { id: 1, name: 'Havells Wire 2.5sqmm 90m', category: 'wires', price: 450, icon: '🔌' },
+            { id: 2, name: 'Philips LED Bulb 12W', category: 'led', price: 120, icon: '💡' },
+            { id: 3, name: 'Anchor Switch 1 Way', category: 'switches', price: 45, icon: '⚡' },
+            { id: 4, name: 'Crompton Fan 48"', category: 'fans', price: 1850, icon: '🌀' },
+            { id: 5, name: 'Luminous Inverter 1KVA', category: 'inverters', price: 8500, icon: '🔋' },
+            { id: 6, name: 'Polycab Wire 1.5sqmm', category: 'wires', price: 280, icon: '🔌' },
+            { id: 7, name: 'Syska LED Bulb 15W', category: 'led', price: 150, icon: '💡' },
+            { id: 8, name: 'Modular Switch Board', category: 'switches', price: 180, icon: '⚡' }
+        ];
+
+        function renderProducts(filter = '') {
+            const grid = document.getElementById('productsGrid');
+            const filtered = filter ? products.filter(p => p.category === filter) : products;
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="product-image">${p.icon}</div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-category">${p.category.toUpperCase()}</div>
+                        <div class="product-price">₹${p.price}</div>
+                        <div class="product-actions">
+                            <button class="btn-add" onclick="addToCart(${p.id})">Add to Cart</button>
+                            <button class="btn-wishlist" onclick="addToWishlist(${p.id})">🤍</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts() {
+            const filter = document.getElementById('categoryFilter').value;
+            renderProducts(filter);
+        }
+
+        function addToCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.push(id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('Added to cart!');
+        }
+
+        function addToWishlist(id) {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            if (!wishlist.includes(id)) {
+                wishlist.push(id);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                alert('Added to wishlist!');
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            body.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+            localStorage.setItem('theme', body.getAttribute('data-theme'));
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+
+        renderProducts();
+    </script>
+</body>
+</html>

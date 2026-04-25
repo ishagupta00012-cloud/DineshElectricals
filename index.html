@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Dinesh Electricals</title>
+    <meta name="description" content="Learn about Dinesh Electricals - Your trusted electrical destination in Baliapur, Dhanbad. Quality products, reliable brands, and expert service.">
+    <meta name="keywords" content="Dinesh Electricals, electrical shop, Baliapur, Dhanbad, wires, switches, LED lights, fans">
+    <meta property="og:title" content="About Us - Dinesh Electricals">
+    <meta property="og:description" content="Your trusted partner for quality electrical solutions in Dhanbad">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0095ff;
+            --primary-dark: #0077cc;
+            --secondary: #00d4ff;
+            --accent: #ff6b00;
+            --bg: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --text: #ffffff;
+            --text-secondary: #a0a0b0;
+            --border: #2a2a3a;
+            --gradient: linear-gradient(135deg, #0095ff 0%, #00d4ff 50%, #0095ff 100%);
+            --glow: 0 0 40px rgba(0, 149, 255, 0.3);
+        }
+        
+        [data-theme="light"] {
+            --bg: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --glow: 0 0 40px rgba(0, 149, 255, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="light"] .navbar {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(10, 10, 15, 0.95);
+        }
+        
+        [data-theme="light"] .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--glow);
+            overflow: hidden;
+        }
+        
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .theme-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 20px 80px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 149, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                var(--bg);
+        }
+        
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 149, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 149, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 149, 255, 0.2) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(0, 149, 255, 0.1);
+            border: 1px solid rgba(0, 149, 255, 0.3);
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+        
+        .hero-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 60px rgba(0, 149, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(0, 149, 255, 0.1);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 149, 255, 0.1);
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Story Section */
+        .story-section {
+            background: var(--bg-secondary);
+        }
+        
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .story-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--bg-card);
+        }
+        
+        .story-image::before {
+            content: '⚡';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            opacity: 0.1;
+        }
+        
+        .story-image-accent {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: var(--gradient);
+            border-radius: 20px;
+            opacity: 0.2;
+        }
+        
+        .story-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .story-content p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .story-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .story-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .story-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 149, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        /* Categories Section */
+        .categories-section {
+            background: var(--bg);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+        
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 149, 255, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .category-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .category-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        /* Why Choose Us */
+        .why-section {
+            background: var(--bg-secondary);
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .why-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+        .why-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+        
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: var(--glow);
+        }
+        
+        .why-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .why-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        /* Shop Details */
+        .shop-section {
+            background: var(--bg-secondary);
+        }
+        
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .shop-info {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .shop-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        
+        .shop-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 149, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        
+        .shop-item-content h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .shop-item-content p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .shop-map {
+            aspect-ratio: 16/10;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shop-map::before {
+            content: '🗺️';
+            font-size: 60px;
+            opacity: 0.3;
+        }
+        
+        .shop-map-placeholder {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: var(--bg);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* Mission Vision */
+        .mission-section {
+            background: var(--bg);
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .mission-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            top: -30px;
+            right: -30px;
+        }
+        
+        .mission-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .mission-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .mission-card p {
+            color: var(--text-secondary);
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            background: var(--bg-secondary);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+        }
+        
+        .testimonial-stars {
+            color: #ffc107;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-text {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .testimonial-info h4 {
+            font-weight: 600;
+        }
+        
+        .testimonial-info span {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at center, rgba(0, 149, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand .logo {
+            margin-bottom: 20px;
+        }
+        
+        .footer-brand p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            border-color: var(--primary);
+            background: rgba(0, 149, 255, 0.1);
+        }
+        
+        .footer-column h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .story-grid, .shop-grid, .mission-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .story-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><img src="shop-logo.png" alt="Dinesh Electricals"></div>
+                    <div class="logo-text">Dinesh Electricals</div>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#story">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#why">Why Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+                    <button class="mobile-toggle" onclick="toggleMobile()">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>⚡</span> Trusted Electrical Shop in Dhanbad
+                </div>
+                <h1 class="hero-title">
+                    Powering Homes, Shops & Businesses with Trusted Electrical Solutions
+                </h1>
+                <p class="hero-subtitle">
+                    Dinesh Electricals is a trusted electrical destination serving Baliapur and surrounding areas with quality products, reliable brands, and expert guidance at fair prices.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">
+                        Explore Products →
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="5000">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Trusted Brands</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Years of Service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="section story-section" id="story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-image reveal">
+                    <img src="shop-logo.png" alt="Dinesh Electricals" style="width:100%; max-width:700px; height:auto; object-fit:contain; display:block; margin:auto; position:relative; top:24px;">
+                    <div class="story-image-accent"></div>
+                </div>
+                <div class="story-content reveal">
+                    <h3>Our Story</h3>
+                    <p>
+                        Founded with a vision to provide genuine electrical products at fair prices, Dinesh Electricals has become a trusted name in Baliapur, Dhanbad. We understand that electrical work requires precision, safety, and reliability – that's why we only stock products from verified manufacturers.
+                    </p>
+                    <p>
+                        Whether you're a homeowner doing DIY repairs, a contractor working on a project, or a business setting up a new facility – we have the right products for your needs. Our team is always ready to help you find the perfect solution.
+                    </p>
+                    <div class="story-features">
+                        <div class="story-feature">
+                            <div class="story-feature-icon">✓</div>
+                            <div>
+                                <strong>Genuine Products</strong>
+                                <p style="font-size: 13px; color: var(--text-secondary);">100% authentic</p>
+                            </div>
+                        </div>
+                        <div class="story-feature">
+                            <div class="story-feature-icon">✓</div>
+                            <div>
+                                <strong>Expert Advice</strong>
+                                <p style="font-size: 13px; color: var(--text-secondary);">Free guidance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section categories-section" id="products">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">🛒 Our Products</span>
+                <h2 class="section-title">Products We Sell</h2>
+                <p class="section-subtitle">Quality electrical products for every need</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card reveal">
+                    <div class="category-icon">🔌</div>
+                    <h4>Wires & Cables</h4>
+                    <p>Finolex, Havells, Polycab and more</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">⚡</div>
+                    <h4>Switches & Sockets</h4>
+                    <p>Modular and traditional switches</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">💡</div>
+                    <h4>LED Bulbs</h4>
+                    <p>Philips, Syska, Eveready</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🏮</div>
+                    <h4>Decorative Lights</h4>
+                    <p>Modern and traditional designs</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🌀</div>
+                    <h4>Ceiling Fans</h4>
+                    <p>All top brands available</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🔋</div>
+                    <h4>Inverters & Batteries</h4>
+                    <p>Luminous, Exide, Amaron</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🛡️</div>
+                    <h4>MCB / Distribution Boards</h4>
+                    <p>Safety and protection</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🔃</div>
+                    <h4>Extension Boards</h4>
+                    <p>Power strips and adapters</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🏠</div>
+                    <h4>Home Electrical Accessories</h4>
+                    <p>Everything for your home</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🏭</div>
+                    <h4>Industrial Electrical Supplies</h4>
+                    <p>For commercial projects</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">🦺</div>
+                    <h4>Safety Equipment</h4>
+                    <p>Insulation and protection</p>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">📱</div>
+                    <h4>Smart Electrical Products</h4>
+                    <p>Modern automation solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section why-section" id="why">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">🏆 Why Choose Us</span>
+                <h2 class="section-title">The Dinesh Electricals Advantage</h2>
+                <p class="section-subtitle">We're not just a shop – we're your electrical partner</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon">✓</div>
+                    <h4>Genuine Products</h4>
+                    <p>Every product is sourced directly from authorized distributors</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">🏅</div>
+                    <h4>Trusted Brands</h4>
+                    <p>Philips, Havells, Polycab, Luminous, and more top brands</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">💰</div>
+                    <h4>Best Pricing</h4>
+                    <p>Competitive rates with no hidden costs</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">🤝</div>
+                    <h4>Friendly Support</h4>
+                    <p>Our team is always ready to help you find the right product</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">📦</div>
+                    <h4>Bulk Orders</h4>
+                    <p>Special discounts for contractors and businesses</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">💡</div>
+                    <h4>Expert Advice</h4>
+                    <p>Technical guidance for complex requirements</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">🚚</div>
+                    <h4>Local Delivery</h4>
+                    <p>Quick delivery within Baliapur and nearby areas</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">⚡</div>
+                    <h4>Fast Service</h4>
+                    <p>Quick turnaround on all orders</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="section mission-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">🎯 Our Purpose</span>
+                <h2 class="section-title">Mission & Vision</h2>
+            </div>
+            <div class="mission-grid">
+                <div class="mission-card reveal">
+                    <div class="mission-icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>To provide reliable, high-quality electrical products at fair prices while building lasting relationships with our customers. We strive to be the first choice for all electrical needs in Dhanbad region.</p>
+                </div>
+                <div class="mission-card reveal">
+                    <div class="mission-icon">🔭</div>
+                    <h3>Our Vision</h3>
+                    <p>To grow as the most trusted electrical destination in Jharkhand, expanding our product range and services while maintaining our commitment to quality and customer satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Details -->
+    <section class="section shop-section" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">📍 Visit Us</span>
+                <h2 class="section-title">Shop Details</h2>
+            </div>
+            <div class="shop-grid">
+                <div class="shop-info">
+                    <div class="shop-item reveal">
+                        <div class="shop-icon">📍</div>
+                        <div class="shop-item-content">
+                            <h4>Address</h4>
+                            <p>Baliapur Chowk, Baliapur, Dhanbad, Jharkhand, India</p>
+                        </div>
+                    </div>
+                    <div class="shop-item reveal">
+                        <div class="shop-icon">📞</div>
+                        <div class="shop-item-content">
+                            <h4>Phone</h4>
+                            <p>+91 94313 76717</p>
+                        </div>
+                    </div>
+                    <div class="shop-item reveal">
+                        <div class="shop-icon">🏪</div>
+                        <div class="shop-item-content">
+                            <h4>Walk-in Store</h4>
+                            <p>Visit us to browse our full product range</p>
+                        </div>
+                    </div>
+                    <div class="shop-item reveal">
+                        <div class="shop-icon">🕒</div>
+                        <div class="shop-item-content">
+                            <h4>Hours</h4>
+                            <p>Open Daily - 9:00 AM to 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="shop-map reveal">
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=86.4170%2C23.7830%2C86.4270%2C23.7930&amp;layer=mapnik&amp;marker=23.7880%2C86.4220" 
+                        style="width:100%;height:100%;border:0;border-radius:12px;" 
+                        loading="lazy"
+                        title="Dinesh Electricals Location - Baliapur, Dhanbad">
+                    </iframe>
+                    <div class="shop-map-placeholder">📍 Baliapur, Dhanbad, Jharkhand</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">💬 Customer Reviews</span>
+                <h2 class="section-title">What Our Customers Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Great selection of electrical products. Staff is knowledgeable and helped me find the right wires for my home renovation."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div class="testimonial-info">
+                            <h4>Rajesh Kumar</h4>
+                            <span>Homeowner</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Been buying from Dinesh Electricals for years. Always genuine products and fair prices. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">A</div>
+                        <div class="testimonial-info">
+                            <h4>Ajay Singh</h4>
+                            <span>Contractor</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Excellent service! They helped me choose the right inverter battery for my needs. Very satisfied with the product."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">P</div>
+                        <div class="testimonial-info">
+                            <h4>Priya Devi</h4>
+                            <span>Business Owner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">Visit Dinesh Electricals Today</h2>
+                <p class="cta-subtitle">Your trusted partner for quality electrical solutions in Dhanbad</p>
+                <div class="cta-buttons">
+                    <a href="tel:+919431376717" class="btn btn-primary">
+                        📞 Call Now
+                    </a>
+                    <a href="#" class="btn btn-secondary">
+                        🏪 Visit Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><img src="shop-logo.png" alt="Dinesh Electricals"></div>
+                        <div class="logo-text">Dinesh Electricals</div>
+                    </a>
+                    <p>Your trusted partner for quality electrical products in Baliapur, Dhanbad. Serving the community with genuine products and expert service since 2010.</p>
+                    <div class="footer-social">
+                        <a href="tel:+919431376717">📞</a>
+                        <a href="#">📍</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#story">About Us</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Wires & Cables</a></li>
+                        <li><a href="#">Switches</a></li>
+                        <li><a href="#">LED Lights</a></li>
+                        <li><a href="#">Fans</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>📍 Baliapur, Dhanbad</li>
+                        <li>📞 +91 94313 76717</li>
+                        <li>✉️ info@dineshelectricals.com</li>
+                        <li>🕐 9AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Dinesh Electricals. All rights reserved. | Powered by Quality</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.body.setAttribute('data-theme', savedTheme);
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        function toggleMobile() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+        
+        // Stats counter animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            current += step;
+                            if (current < target) {
+                                counter.textContent = Math.floor(current) + '+';
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target + '+';
+                            }
+                        };
+                        
+                        updateCounter();
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+        
+        // Observe stats section
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+        
+        // Scroll reveal animation
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

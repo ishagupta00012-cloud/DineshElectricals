@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Dinesh Electricals</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+    <meta name="theme-color" content="#ed7609">
+    <style>
+        .cart-section { padding: 80px 0; }
+        .cart-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .cart-items { background: var(--card-bg); border-radius: 12px; padding: 20px; }
+        .cart-item { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border-color); }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-image { width: 100px; height: 100px; background: var(--bg-secondary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-size: 16px; font-weight: 600; margin-bottom: 5px; }
+        .cart-item-price { font-size: 18px; font-weight: 700; color: var(--primary); }
+        .cart-summary { background: var(--card-bg); border-radius: 12px; padding: 20px; height: fit-content; }
+        .summary-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+        .summary-total { font-size: 20px; font-weight: 700; border-bottom: none; padding-top: 20px; }
+        .checkout-btn { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 20px; }
+        @media (max-width: 768px) { .cart-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body data-theme="dark">
+    <a href="admin.html" class="admin-quick-link" title="Admin Panel">⚙</a>
+    
+    <header style="background: var(--card-bg); padding: 20px 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-color);">
+                    <img src="shop-logo.png" alt="Logo" style="width:50px;height:50px;object-fit:contain;">
+                    <div><h1 style="font-size: 20px;">Dinesh Electricals</h1><p style="font-size: 12px; color: var(--text-secondary);">Baliapur, Dhanbad</p></div>
+                </a>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <a href="wishlist.html" style="font-size: 24px;">❤️</a>
+                    <a href="cart.html" style="font-size: 24px;">🛒</a>
+                    <button onclick="toggleTheme()" style="font-size: 24px; background: none; border: none; cursor: pointer;">🌙</button>
+                    <a href="login.html" style="font-size: 24px;">👤</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="cart-section">
+        <div class="container">
+            <h1 class="page-title">Shopping Cart</h1>
+            <div class="cart-grid">
+                <div class="cart-items" id="cartItems">
+                    <p style="text-align: center; padding: 40px; color: var(--text-secondary);">Your cart is empty</p>
+                </div>
+                <div class="cart-summary">
+                    <h3 style="margin-bottom: 20px;">Order Summary</h3>
+                    <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+                    <div class="summary-row"><span>GST (18%)</span><span id="gst">₹0</span></div>
+                    <div class="summary-row summary-total"><span>Total</span><span id="total">₹0</span></div>
+                    <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Havells Wire 2.5sqmm', price: 450, icon: '🔌' },
+            { id: 2, name: 'Philips LED Bulb 12W', price: 120, icon: '💡' },
+            { id: 3, name: 'Anchor Switch 1 Way', price: 45, icon: '⚡' },
+            { id: 4, name: 'Crompton Fan 48"', price: 1850, icon: '🌀' },
+            { id: 5, name: 'Luminous Inverter 1KVA', price: 8500, icon: '🔋' }
+        ];
+
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const items = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                items.innerHTML = '<p style="text-align: center; padding: 40px; color: var(--text-secondary);">Your cart is empty</p>';
+                return;
+            }
+            
+            let total = 0;
+            items.innerHTML = cart.map((id, index) => {
+                const product = products.find(p => p.id === id) || products[0];
+                total += product.price;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-image">${product.icon}</div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${product.name}</div>
+                            <div class="cart-item-price">₹${product.price}</div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" style="background: none; border: none; color: red; cursor: pointer;">🗑️</button>
+                    </div>
+                `;
+            }).join('');
+            
+            const gst = Math.round(total * 0.18);
+            document.getElementById('subtotal').textContent = '₹' + total;
+            document.getElementById('gst').textContent = '₹' + gst;
+            document.getElementById('total').textContent = '₹' + (total + gst);
+        }
+
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            body.setAttribute('data-theme', body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+            localStorage.setItem('theme', body.getAttribute('data-theme'));
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+        loadCart();
+    </script>
+</body>
+</html>
